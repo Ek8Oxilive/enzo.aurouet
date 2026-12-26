@@ -171,3 +171,5 @@ textarea {min-height:145px;resize:vertical}
  *,:before,:after {transition:none!important;animation:none!important}
 }
 .footer-wrap {gap:12px 20px}
+.contact-trap {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.contact-form button:disabled {opacity:.7;cursor:wait}

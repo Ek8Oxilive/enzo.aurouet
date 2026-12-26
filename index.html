@@ -632,7 +632,7 @@
         <div class="section-heading reveal">
           <span class="kicker">10 / Échange</span>
           <h2 id="contact-title">Contact</h2>
-          <p>Écrivez-moi par e-mail ou sur LinkedIn. Le formulaire est une démonstration et ne transmet aucun message.</p>
+          <p>Écrivez-moi ici, par e-mail ou sur LinkedIn. Le formulaire transmet votre nom, votre adresse e-mail et votre message via Resend pour que je puisse vous répondre.</p>
         </div>
 
         <div class="contact-layout">
@@ -654,21 +654,25 @@
           </aside>
 
           <div class="form-card cyber-corners reveal from-right">
-            <form class="contact-form" id="contact-form" novalidate>
+            <form class="contact-form" id="contact-form" method="post" action="/api/contact">
               <div class="field">
                 <label for="name">Nom</label>
-                <input id="name" name="name" type="text" placeholder="Votre nom" required />
+                <input id="name" name="name" maxlength="100" autocomplete="name" type="text" placeholder="Votre nom" required />
               </div>
               <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" placeholder="Votre email" required />
+                <input id="email" name="email" maxlength="254" autocomplete="email" type="email" placeholder="Votre email" required />
               </div>
               <div class="field">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" placeholder="Votre message" required></textarea>
+                <textarea id="message" name="message" maxlength="4000" placeholder="Votre message (4 000 caractères maximum)" required></textarea>
               </div>
-              <button class="btn btn-primary" type="submit">Simuler l’envoi</button>
-              <p class="form-message" id="form-message" aria-live="polite"></p>
+              <div class="contact-trap" aria-hidden="true">
+                <label for="website">Laisser vide</label>
+                <input id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <button class="btn btn-primary" type="submit">Envoyer le message</button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
