@@ -68,6 +68,24 @@
 <a href="#contact">Contact</a></div>
   <div id="progress"></div>
 </header>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-top">
+    <h2 id="film-title">Enzo Aurouet <small>Présentation · 35 s</small></h2>
+    <button type="button" class="film-close" aria-label="Fermer la présentation" autofocus>×</button>
+  </div>
+  <video controls playsinline preload="none" aria-label="Présentation d’Enzo Aurouet" aria-describedby="film-description"></video>
+  <p role="status" class="film-status"></p>
+  <div class="film-bottom">
+    <button type="button" aria-controls="film-description" aria-expanded="false">Version texte</button>
+    <a href="media/Enzo-Aurouet-V3.mp4" download>Télécharger le MP4</a>
+  </div>
+  <div id="film-description" hidden>
+    <p>Sur fond musical, la signature d’Enzo Aurouet apparaît, suivie de la mention « Apprenti ingénieur ».</p>
+    <p>Des serveurs s’assemblent. Avec Kaji, Enzo pilote un cluster Proxmox depuis une interface dédiée. Le tableau de bord affiche les deux nœuds, les machines actives et l’utilisation de la mémoire.</p>
+    <p>Enzo identifie les besoins en IA dans les différents services. Un exemple de workflow n8n montre une demande reçue, « Le VPN est inaccessible. » Une tâche « Vérifier l’accès VPN » est créée, puis un agent IA vérifie la consigne.</p>
+    <p>Le film se termine sur le monogramme EA et l’adresse enzo-aurouet.vercel.app.</p>
+  </div>
+</dialog>
 <main>
 <section id="accueil" aria-labelledby="hero-title">
   <div class="architecture" aria-hidden="true"></div>
@@ -75,7 +93,13 @@
     <div class="kicker">Systèmes, réseaux &amp; cybersécurité</div>
     <h1 id="hero-title"><span>Enzo</span> <span>Aurouet</span></h1>
     <p>Apprenti ingénieur chez Sica Atlantique. J’identifie les besoins en IA dans les différents services. Je crée des agents et j’automatise des tâches avec n8n.</p>
-    <div class="links"><a class="btn" href="#kaji">Découvrir Kaji <span>↓</span></a><a href="#ia">Mon quotidien avec l’IA ↘</a></div>
+    <div class="links">
+      <button class="btn film-open" type="button" aria-haspopup="dialog" aria-controls="film">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.8Q3 .6 4.2 1.3L14 7.2Q15 8 14 8.8L4.2 14.7Q3 15.4 3 14.2Z"/></svg>
+        Voir ma présentation <time datetime="PT35S">35 s</time>
+      </button>
+      <div class="film-links"><a href="#kaji">Découvrir Kaji ↓</a><a href="#ia">Mon quotidien avec l’IA ↘</a></div>
+    </div>
   </div>
 </section>
 <section id="kaji" aria-labelledby="kaji-title">

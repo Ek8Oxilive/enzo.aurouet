@@ -98,3 +98,43 @@
   addEventListener('scroll',queue,{passive:true});
   mode();
 })();
+
+(() => {
+  const dialog = document.querySelector('#film');
+  const opener = document.querySelector('.film-open');
+  const player = dialog.querySelector('video');
+  const status = dialog.querySelector('.film-status');
+  const textButton = dialog.querySelector('.film-bottom button');
+  const description = dialog.querySelector('#film-description');
+
+  function showText(open) {
+    description.hidden = !open;
+    textButton.setAttribute('aria-expanded', String(open));
+  }
+  textButton.onclick = () => showText(description.hidden);
+  player.onerror = () => {
+    if (dialog.open && player.hasAttribute('src')) {
+      status.textContent = 'Lecture impossible. Consultez la version texte ou téléchargez le film.';
+    }
+  };
+  opener.onclick = () => {
+    status.textContent = '';
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    player.src = dialog.querySelector('a[download]').href;
+    player.play().catch(error => {
+      if (dialog.open && error.name === 'NotAllowedError') {
+        status.textContent = 'Utilisez le bouton de lecture pour démarrer la vidéo.';
+      }
+    });
+  };
+  player.onplaying = () => { status.textContent = ''; };
+  dialog.querySelector('.film-close').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    showText(false);
+    opener.focus({preventScroll:true});
+  });
+})();
