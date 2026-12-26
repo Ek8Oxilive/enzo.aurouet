@@ -171,21 +171,21 @@ header .brand {min-height:44px;gap:10px}
 }
 
 @font-face {
-  font-family:"Alex Brush";
-  src:url("fonts/AlexBrush.ttf") format("truetype");
+  font-family:"Birthstone";
+  src:url("fonts/Birthstone.ttf") format("truetype");
   font-style:normal;
   font-weight:400;
   font-display:swap;
 }
 #hero-title,header .brand span {
-  font-family:"Alex Brush",cursive;
+  font-family:"Birthstone",cursive;
   font-weight:400;
   font-kerning:normal;
   letter-spacing:normal;
   font-synthesis:none;
 }
-header .brand span {font-size:30px;line-height:1.35;white-space:nowrap}
-#hero-title {font-size:min(12vw,180px,20svh);line-height:.96;margin:.24em 0 .19em}
+header .brand span {font-size:35px;line-height:1.35;white-space:nowrap}
+#hero-title {font-size:min(14vw,210px,23svh);line-height:.85;margin:.19em 0 .18em}
 #hero-title span {white-space:nowrap;overflow:visible}
 @keyframes signature {
   from {clip-path:inset(-50% 130% -50% -30%)}
@@ -195,5 +195,5 @@ header .brand span {font-size:30px;line-height:1.35;white-space:nowrap}
   #hero-title span {animation:signature 1.15s ease-in-out both}
   #hero-title span+span {animation-duration:1.35s;animation-delay:.64s}
 }
-@media(max-width:1000px){header .brand span {font-size:26px}}
-@media(max-width:760px){#hero-title {font-size:min(25vw,140px);margin:24px 0}}
+@media(max-width:1000px){header .brand span {font-size:30px}}
+@media(max-width:760px){#hero-title {font-size:min(29vw,160px);margin:24px 0}}
