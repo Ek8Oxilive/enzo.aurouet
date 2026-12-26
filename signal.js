@@ -70,14 +70,57 @@ function update() {
 }
 addEventListener('scroll',update,{passive:true});
 update();
-$('#contact-form').onsubmit = e=>{
-  e.preventDefault();
-  const data = new FormData(e.target);
-  const status = $('#form-message');
-  if([...data.values()].some(value=>!value.trim())) status.textContent = 'Veuillez compléter tous les champs.';
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.get('email').trim())) status.textContent = 'Veuillez saisir une adresse email valide.';
-  else {
-    status.textContent = 'Simulation terminée. Aucun message envoyé.';
-    e.target.reset();
+
+const form = $('#contact-form');
+const submit = form.querySelector('button[type="submit"]');
+const feedback = $('#form-message');
+let requestId;
+form.addEventListener('input', () => {
+  requestId = undefined;
+  feedback.textContent = '';
+});
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const fields = Object.fromEntries(new FormData(form));
+  if (![fields.name, fields.email, fields.message].every(value => value.trim())) {
+    feedback.textContent = 'Veuillez compléter tous les champs.';
+    return;
+  }
+  const controls = form.querySelectorAll('input, textarea');
+  submit.disabled = true;
+  controls.forEach(field => field.readOnly = true);
+  feedback.textContent = 'Envoi en cours…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  const uncertain = 'Envoi non confirmé. Votre texte est conservé. Réessayez sans modifier le message ou contactez-moi par e-mail.';
+  try {
+    // Reuse the key if a response was lost after the provider accepted the mail.
+    requestId ??= crypto.randomUUID();
+    const response = await fetch(form.action, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, requestId }), signal: controller.signal,
+      redirect: 'error', credentials: 'omit'
+    });
+    const result = await response.json().catch(() => null);
+    if (response.status === 200 && result?.code === 'accepted') {
+      form.reset();
+      requestId = undefined;
+      feedback.textContent = 'Votre message a été accepté pour envoi. Merci !';
+    } else {
+      const errors = {
+        400: 'Vérifiez votre nom, votre adresse e-mail et votre message.',
+        413: 'Votre message est trop long. Merci de le raccourcir.',
+        429: 'Trop de tentatives. Réessayez dans quelques minutes ou contactez-moi par e-mail.',
+        503: 'Formulaire temporairement indisponible. Vous pouvez me contacter directement par e-mail.'
+      };
+      feedback.textContent = errors[response.status] || uncertain;
+    }
+  } catch {
+    feedback.textContent = uncertain;
+  } finally {
+    clearTimeout(timer);
+    controls.forEach(field => field.readOnly = false);
+    submit.disabled = false;
   }
 };
