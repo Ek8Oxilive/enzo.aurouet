@@ -78,12 +78,15 @@
       consoleView.style.setProperty('--glint',t*100+'%');
       copy.style.transform=`translateY(${mobile.matches?0:t*56}px)`;
     }
+    const onMobile=mobile.matches;
     const selected=Math.max(0,offsets.filter(y=>y<.56).length-1);
     steps.forEach((step,i)=>{
       const p=clamp((offsets[i]-.51)*2);
-      step.style.transform=mobile.matches ? 'none' : `translateY(${p*34}px)`;
+      step.style.transform=onMobile ? 'none' : `translateY(${p*34}px)`;
       sheets[i].classList.toggle('selected',i===selected);
-      sheets[i].style.transform=`translateY(${(i-1.5)*30-12*clamp(.65-offsets[i])}%) rotateX(55deg) rotateZ(${-29+5*clamp(.65-offsets[i])}deg) translateX(${i===selected?8:0}%)`;
+      const progress=clamp(.65-offsets[i]);
+      const shift=onMobile ? 'var(--sheet-shift, 0%)' : (i===selected ? '8%' : '0%');
+      sheets[i].style.transform=`translateY(${(i-1.5)*30-12*progress}%) rotateX(55deg) rotateZ(${-29+5*progress}deg) translateX(${shift})`;
     });
   }
   function queue() {
