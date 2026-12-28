@@ -7,6 +7,7 @@
   const art = hero.querySelector('.architecture');
   const intro = hero.querySelector('.intro');
   const consoleView = document.querySelector('.console');
+  const glint = consoleView.querySelector('.glint');
   const stage = document.querySelector('.stage');
   const copy = document.querySelector('.kaji-copy');
   const steps = [...document.querySelectorAll('.steps article')];
@@ -75,7 +76,8 @@
       const t=clamp((stageBox.top+stageBox.height*.5-h*.46)/(h*.74));
       const angle=mobile.matches ? 14 : 32;
       consoleView.style.transform=`rotateX(${t*angle*.65}deg) rotateY(${-t*angle}deg) rotateZ(${t*4}deg) scale(${1-t*.23})`;
-      consoleView.style.setProperty('--glint',t*100+'%');
+      // The highlight is 230% wide and travels by the excess 130% of the console.
+      glint.style.transform=`translateX(${-t*130/2.3}%)`;
       copy.style.transform=`translateY(${mobile.matches?0:t*56}px)`;
     }
     const onMobile=mobile.matches;
@@ -99,7 +101,7 @@
     const off=reduced.matches || motionButton.getAttribute('aria-pressed')==='true';
     root.classList.toggle('static',off);
     if(off) {
-      [art,intro,consoleView,copy,...steps,...sheets].forEach(el=>el.style.removeProperty('transform'));
+      [art,intro,consoleView,glint,copy,...steps,...sheets].forEach(el=>el.style.removeProperty('transform'));
       sheets.forEach(el=>el.classList.remove('selected'));
     } else queue();
   }

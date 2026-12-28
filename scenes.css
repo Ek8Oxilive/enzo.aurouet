@@ -28,7 +28,8 @@ h1 span {display:block;width:fit-content}
 #kaji a {color:var(--teal)}
 .stage {perspective:1350px;min-width:0;text-align:center}
 .console {border:1px solid #83d8d894;border-radius:1.5em;background:#09121e;box-shadow:0 0 0 5px #1c3e45,0 0 0 6px #9ee2db66,0 32px 55px #0007,0 0 100px #65ffed22;display:grid;grid-template-columns:23% 77%;overflow:hidden;text-align:left;color:#e3eff7;font:clamp(9px,.85vw,13px)/1.6 Arial,sans-serif;position:relative;transform:rotateY(-8deg) rotateX(5deg)}
-.console:after {content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 33%,#c4fff51a,transparent 67%);background-size:230% 100%;background-position:var(--glint,50%) 0;pointer-events:none}
+html:not(.static) .console .glint {will-change:transform}
+.console .glint {position:absolute;inset:0 auto 0 0;width:230%;background:linear-gradient(115deg,transparent 33%,#c4fff51a,transparent 67%);transform:translateX(calc(-65% / 2.3));pointer-events:none}
 .console aside {background:#131e30;padding:1.3em 1em;color:#a7bcd1;line-height:3}
 .console aside b {display:block;font:600 1.65em Arial;color:white;margin-bottom:1em}
 .console aside span {display:block;background:#48c9f8;color:#07222c;border-radius:.45em;padding-inline:.6em;line-height:2.4}
