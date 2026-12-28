@@ -126,7 +126,14 @@
       <div class="selectors" role="group" aria-label="Vue illustrée de Kaji">
         <button aria-pressed="true">Supervision</button><button aria-pressed="false">Création de VM</button>
       </div>
-      <div class="caption">Interface reconstituée · données d’illustration</div>
+      <div class="caption">Simulation locale · données fictives</div>
+      <div class="migration">
+        <div class="hosts" aria-hidden="true">
+          <span>Nœud A</span><span>Nœud B</span><b>VM 01</b>
+        </div>
+        <button type="button" class="migrate">Migrer vers le nœud B</button>
+        <p role="status" aria-atomic="true">Journal d’audit · VM 01 sur le nœud A</p>
+      </div>
     </div>
   </div>
   <div class="notes">
@@ -150,6 +157,15 @@
     <article><small>04 / Suivi</small><h3>De la création à la revue</h3><p>J’automatise la création des tâches et leur revue. Ces deux moments du suivi font partie des workflows que je mets en place.</p></article>
   </div>
 </section>
+<section class="section example" aria-labelledby="example-title">
+  <div class="kicker">Exemple n8n · données fictives</div>
+  <h2 id="example-title">Préparer une arrivée</h2>
+  <ol>
+    <li><small>01 / Demande</small><p>« Léa arrive lundi. Peux-tu lui préparer un ordinateur ? »</p></li>
+    <li><small>02 / Création et revue</small><p>Dans n8n, l’agent crée la tâche « Préparer un ordinateur pour Léa ». Il relit la demande et signale qu’il manque le lieu de remise.</p></li>
+    <li><small>03 / Validation humaine</small><p>Je vérifie la date avec l’équipe, j’ajoute « Bureau de Nantes » et je valide la tâche.</p></li>
+  </ol>
+</section>
 <section id="codync" class="section" aria-labelledby="codync-title">
   <div class="kicker">Contributions open source</div>
   <h2 id="codync-title">Codync</h2>
@@ -169,7 +185,9 @@
   </div>
   <div class="story"><span class="label">SAE 3.03</span>
     <h3>Réseau multi-sites</h3>
-            <p>Cette SAE consistait à concevoir un <span class="hl-cyan">réseau sécurisé multi-sites</span> interconnectés par un backbone <span class="hl-green">MPLS</span>. Le projet demandait de garantir la séparation logique des flux avec plusieurs <span class="hl">VLANs</span>, de sécuriser les échanges via un <span class="hl-magenta">VPN MPLS</span>, et de mettre en place des mécanismes comme les <span class="hl-cyan">ACL</span>, le filtrage de routes, le pare-feu, le <span class="hl">DNS snooping</span> et le <span class="hl">DHCP snooping</span>. L'architecture a été modélisée et validée sous <span class="hl-green">GNS3</span>.</p>
+    <p>Comment relier plusieurs sites tout en séparant les flux de chaque service ?</p>
+    <p>J’ai participé à la conception du réseau. Les VLAN séparent les usages sur chaque site et le VPN MPLS relie les sites entre eux.</p>
+    <p><strong>Validation</strong> · L’architecture a été modélisée et validée sous GNS3.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>GNS3</li>
               <li>MPLS / VPN</li>
@@ -185,7 +203,9 @@
   </div>
   <div class="story"><span class="label">SAE 4.01</span>
     <h3>Serveur bastion</h3>
-            <p>Cette SAE portait sur la conception d'un <span class="hl-magenta">serveur bastion sécurisé</span> afin de protéger les accès à privilèges d'un réseau d'entreprise. Le projet reposait sur le déploiement d'<span class="hl-cyan">Apache Guacamole</span> sur Debian pour centraliser et tracer les connexions d'administration, avec une authentification liée à <span class="hl">Active Directory</span> et une séparation des comptes selon le <span class="hl-green">modèle de tiering</span>. L'infrastructure intégrait aussi un <span class="hl-magenta">pare-feu Netfilter/iptables</span>, un reverse proxy TLS et une sonde <span class="hl-cyan">IDS Snort</span> pour surveiller les flux.</p>
+    <p>Comment savoir qui se connecte aux serveurs avec des droits d’administration ?</p>
+    <p>J’ai participé à la conception d’un bastion sous Debian. Apache Guacamole centralise et trace les connexions et Active Directory authentifie les utilisateurs.</p>
+    <p><strong>Résultat</strong> · L’architecture sépare les comptes par niveau de privilège et intègre une sonde Snort pour surveiller les flux.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Apache Guacamole</li>
               <li>Active Directory</li>
@@ -201,7 +221,9 @@
   </div>
   <div class="story"><span class="label">SAE 2.02</span>
     <h3>Signaux hertziens</h3>
-            <p>Cette SAE portait sur l'étude de <span class="hl-cyan">signaux hertziens</span> du quotidien : radio FM, téléphonie mobile de la <span class="hl">2G</span> à la <span class="hl-green">4G</span>, TNT, satellite <span class="hl">ASTRA</span> et WiFi. À l'aide d'un <span class="hl-magenta">analyseur de spectres</span>, d'un mesureur de champ et d'équipements WiFi <span class="hl-cyan">Ubiquiti</span>, nous avons réalisé des mesures de fréquence, d'amplitude et de bilan de liaison.</p>
+    <p>Comment distinguer les signaux de la radio FM, du Wi-Fi et de la téléphonie mobile ?</p>
+    <p>Avec mon équipe, j’ai utilisé un analyseur de spectre et un mesureur de champ pour étudier ces transmissions.</p>
+    <p><strong>Mesures</strong> · Nous avons relevé les fréquences et les amplitudes et établi des bilans de liaison.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Analyse de spectre</li>
               <li>WiFi / Radio</li>
@@ -212,7 +234,7 @@
 </article><h3 id="index">Autres projets <sup>08</sup></h3><details><summary>
             <span class="project-index">SAE 1.01</span>
             <span>Se sensibiliser à l'hygiène informatique</span></summary>
-            <p>Cette SAE avait pour objectif de sensibiliser à l'<span class="hl-magenta">hygiène informatique</span> et à la cybersécurité. À travers la création du serious game <span class="hl-cyan">"CybeR&amp;T"</span> pour l'entreprise fictive SportE-Kom, j'ai étudié les principales menaces numériques comme le <span class="hl">phishing</span>, les <span class="hl">malwares</span>, les <span class="hl">ransomwares</span>, les spywares, les attaques par <span class="hl-magenta">force brute</span> et les botnets, tout en proposant des actions de prévention et de remédiation concrètes.</p>
+            <p>Comment apprendre à repérer une tentative de phishing ? Pour le jeu CybeR&amp;T, conçu autour de l’entreprise fictive SportE-Kom, j’ai étudié les menaces et proposé des actions de prévention et de remédiation.</p>
             <ul class="tags" aria-label="Compétences et thèmes abordés">
               <li>Cybersécurité</li>
               <li>Phishing</li>
@@ -223,7 +245,7 @@
 <details><summary>
             <span class="project-index">SAE 1.02</span>
             <span>S'initier aux réseaux informatiques</span></summary>
-            <p>Cette SAE m'a permis d'apprendre à concevoir et déployer un <span class="hl-cyan">accès internet temporaire</span> fiable pour un événement de grande ampleur comme le Printemps de Bourges. J'y ai travaillé sur la topologie physique, le <span class="hl">plan d'adressage</span>, la distribution d'adresses IP, la configuration des passerelles par défaut, ainsi que sur la segmentation du réseau avec <span class="hl-green">9 VLANs</span> distincts pour isoler les différents usages et services.</p>
+            <p>Pour fournir un accès internet temporaire lors d’un festival, j’ai travaillé sur la topologie, l’adressage IP et les passerelles. Le plan réseau sépare les usages en neuf VLAN.</p>
             <ul class="tags" aria-label="Compétences et thèmes abordés">
               <li>LAN</li>
               <li>VLAN</li>
@@ -234,7 +256,7 @@
 <details><summary>
             <span class="project-index">SAÉ 1.03</span>
             <span>Découvrir un dispositif de transmission</span></summary>
-            <p>Étude expérimentale de supports de transmission filaires, notamment la <span class="hl-cyan">paire torsadée</span> et la <span class="hl-green">ligne coaxiale</span>. À l'aide de GBF et d'oscilloscopes, j'ai mesuré la longueur, l'<span class="hl">atténuation</span>, la <span class="hl">bande passante</span>, le retard de propagation et les échos afin d'analyser les performances réelles des supports.</p>
+            <p>Pour comparer la paire torsadée et le câble coaxial, j’ai mesuré au générateur de signaux et à l’oscilloscope l’atténuation, la bande passante, le retard de propagation et les échos.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Paire torsadée</li>
               <li>Coaxial</li>
@@ -245,7 +267,7 @@
 <details><summary>
             <span class="project-index">SAE 1.04</span>
             <span>Se présenter sur Internet</span></summary>
-            <p>Cette SAE consistait à concevoir un <span class="hl-cyan">site web personnel</span> en partant de maquettes mobile et desktop réalisées sur <span class="hl-magenta">Figma</span>, puis à l'intégrer en <span class="hl-green">HTML/CSS</span> dans un fichier index.html. Le projet incluait aussi la mise en ligne sur le serveur de l'IUT via <span class="hl">SSH</span> ou FTP.</p>
+            <p>Pour adapter mon site personnel au téléphone et à l’ordinateur, je suis parti de deux maquettes Figma. Le projet couvrait l’intégration HTML et CSS et la mise en ligne sur le serveur de l’IUT.</p>
             <ul class="tags" aria-label="Technologies utilisées">
               <li>Figma</li>
               <li>HTML/CSS</li>
@@ -256,7 +278,7 @@
 <details><summary>
             <span class="project-index">SAE 1.05</span>
             <span>Traiter des données</span></summary>
-            <p>Cette SAE consistait à analyser en <span class="hl-green">Python</span> un fichier <span class="hl-cyan">CSV</span> de données gouvernementales sur les taux de réussite au baccalauréat de 1997 à 2023. Le programme développé permettait de calculer des <span class="hl">effectifs</span>, des <span class="hl">moyennes</span>, des parts en pourcentage et des comparaisons entre années afin de mettre en évidence les <span class="hl-magenta">disparités sociales</span> dans la réussite scolaire.</p>
+            <p>Comment comparer la réussite au baccalauréat selon le milieu social ? J’ai travaillé sur les données publiques de 1997 à 2023. Le programme Python calcule les effectifs, les moyennes et les pourcentages par année.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Python</li>
               <li>CSV</li>
@@ -267,7 +289,7 @@
 <details><summary>
             <span class="project-index">SAE 2.04</span>
             <span>Projet intégratif</span></summary>
-            <p>Dans cette SAE, notre entreprise virtuelle a répondu à un appel d'offres conjoint de la NBA et de l'EuroLeague pour créer la <span class="hl-green">Basketball World League (BWL)</span>. Nous devions concevoir un réseau interne reposant sur une <span class="hl-cyan">topologie hiérarchique en 3 couches</span>. Le projet combinait infrastructure physique et virtuelle, avec la mise en place de <span class="hl">VLANs</span>, d'un <span class="hl">DHCP</span>, de services <span class="hl-cyan">Web et DNS</span>, ainsi qu'un serveur <span class="hl-magenta">GrayLog</span> pour centraliser les journaux.</p>
+            <p>Pour la ligue fictive Basketball World League, nous avons conçu un réseau interne à trois couches. Les VLAN séparent les usages et Graylog centralise les journaux des services.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>VLAN / Sécurité</li>
               <li>DNS / DHCP</li>
@@ -278,7 +300,7 @@
 <details><summary>
             <span class="project-index">SAE 3.02</span>
             <span>Développer des applications communicantes</span></summary>
-            <p>Cette SAE consistait à développer une <span class="hl-cyan">application communicante</span> reposant sur une architecture <span class="hl-green">clients/serveur</span> en Python. Le système s'organisait autour de trois composants : une interface utilisateur, une partie dédiée à l'<span class="hl-magenta">IoT</span> et aux capteurs, ainsi qu'un <span class="hl">serveur central</span>. Le projet intégrait la gestion de la communication réseau, le <span class="hl-cyan">stockage en base de données</span>, ainsi que les opérations de sauvegarde et de restauration.</p>
+            <p>Pour relier des capteurs à une interface utilisateur, j’ai travaillé sur une application client-serveur en Python. Le serveur central stocke les données et le projet inclut leur sauvegarde et leur restauration.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Python</li>
               <li>Client / Serveur</li>
@@ -289,7 +311,7 @@
 <details><summary>
             <span class="project-index">SAE 3.04</span>
             <span>Découvrir le pentesting</span></summary>
-            <p>Cette SAE m'a permis de découvrir la <span class="hl-magenta">cybersécurité offensive</span> à travers une méthodologie complète de pentest : <span class="hl-cyan">scan</span>, <span class="hl">énumération</span>, formulation d'hypothèses, validation par preuve de concept, <span class="hl-magenta">exploitation</span> contrôlée et <span class="hl-green">post-exploitation</span>. J'ai utilisé <span class="hl-cyan">Kali Linux</span>, la plateforme <span class="hl-green">Hack The Box</span> via OpenVPN, ainsi que des outils comme <span class="hl">nmap</span>, <span class="hl">gobuster</span>, <span class="hl">Metasploit</span>, <span class="hl">hydra</span> et <span class="hl">linPEAS</span>.</p>
+            <p>Sur Hack The Box, j’ai appris à vérifier des hypothèses lors d’un audit de sécurité. J’ai utilisé Kali Linux et suivi la démarche de l’énumération à la preuve de concept.</p>
             <ul class="tags" aria-label="Compétences et outils utilisés">
               <li>Kali Linux</li>
               <li>Nmap / Metasploit</li>

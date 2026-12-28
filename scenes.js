@@ -17,6 +17,17 @@
     stage.classList.toggle('create',index===1);
   });
 
+  const migration = stage.querySelector('.migration');
+  const migrate = migration.querySelector('button');
+  const audit = migration.querySelector('[role="status"]');
+  migrate.onclick = () => {
+    const moved = migration.classList.toggle('moved');
+    migrate.textContent = moved ? 'Réinitialiser la simulation' : 'Migrer vers le nœud B';
+    audit.textContent = moved
+      ? 'Journal d’audit · VM 01 migrée du nœud A vers le nœud B'
+      : 'Journal d’audit · VM 01 sur le nœud A';
+  };
+
   // One plane per pane of glass, with opposing gradients for the bevel and face.
   const panes = Array.from({length:18},(_,i)=>{
     const x=34+i*36, y=429-i*41+i*i*.78;
@@ -52,7 +63,9 @@
     const h=innerHeight;
     const heroBox=hero.getBoundingClientRect();
     const stageBox=stage.getBoundingClientRect();
-    const offsets=steps.map(step=>step.getBoundingClientRect().top/h);
+    // Measure the layout independently of the animated text offset.
+    const start=steps[0].parentElement.getBoundingClientRect().top;
+    const offsets=steps.map(step=>(start+step.offsetTop)/h);
     if(heroBox.bottom>0){
       const p=clamp(scrollY/heroBox.height);
       art.style.transform=`translate3d(0,${p*14}%,0) scale(${1+p*.15})`;
@@ -68,7 +81,7 @@
     const selected=Math.max(0,offsets.filter(y=>y<.56).length-1);
     steps.forEach((step,i)=>{
       const p=clamp((offsets[i]-.51)*2);
-      step.style.transform=`translateY(${p*34}px)`;
+      step.style.transform=mobile.matches ? 'none' : `translateY(${p*34}px)`;
       sheets[i].classList.toggle('selected',i===selected);
       sheets[i].style.transform=`translateY(${(i-1.5)*30-12*clamp(.65-offsets[i])}%) rotateX(55deg) rotateZ(${-29+5*clamp(.65-offsets[i])}deg) translateX(${i===selected?8:0}%)`;
     });

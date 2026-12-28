@@ -106,7 +106,7 @@ h1 span {display:block;width:fit-content}
  .selectors {margin-top:32px}
  .selectors button {padding:10px 13px;font-size:13px}
  .notes {padding-block:24px 44px}
- #ia {padding-block:62px 0}
+ #ia {padding-block:62px 0;background:var(--paper)}
  .work {position:static}
  .work h2 {font-size:12vw}
  .sheets {height:65vw;max-height:340px}
@@ -234,4 +234,27 @@ html:has(#film[open]) {overflow:hidden}
   #film {width:min(94vw,calc((94dvh - 62px)*16/9));max-width:96vw}
   #film video {max-height:calc(94dvh - 62px)}
   .film-top {padding-block:5px}
+}
+
+.migration {margin:20px auto 0;max-width:460px}
+.hosts {position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hosts span {border:1px solid #609196;border-radius:12px;padding:8px 0 50px;font-size:14px}
+.hosts b {position:absolute;bottom:9px;left:10px;width:calc(50% - 26px);border-radius:7px;background:#a6eee3;color:#082729;padding:5px;transition:transform .65s ease-in-out}
+.moved .hosts b {transform:translateX(calc(100% + 32px))}
+.migrate {margin-top:16px;border:1px solid var(--teal);color:var(--teal);border-radius:24px;padding:10px 20px;min-height:46px}
+.migration p {font-size:14px;color:#bfdbda;margin:12px 0 0;min-height:3.2em}
+.steps {position:relative}
+.story p+p {margin-top:14px}
+.story strong {color:var(--teal)}
+.example h2 {font-size:clamp(38px,5vw,76px);margin:18px 0 36px}
+.example ol {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;list-style:none;padding:0}
+.example li {border-top:1px solid var(--line);padding-top:22px}
+.example p {font-size:18px;margin-top:12px}
+@media(max-width:760px){
+ .example ol {grid-template-columns:1fr}
+ /* Keep just the illustration under the header while the four steps pass. */
+ html:not(.static) .work {display:contents}
+ html:not(.static) .sheets {position:sticky;top:var(--head);z-index:2;height:min(31svh,65vw);margin-bottom:0;background:radial-gradient(ellipse,var(--panel),var(--paper) 73%)}
+ html:not(.static) .sheets div {inset:27% max(14%,calc(50% - 14svh));padding:7px;font-size:clamp(12px,2.1svh,16px);border-radius:12px;transition:transform .38s ease-out,color .3s}
+ .steps article {min-height:43svh}
 }
